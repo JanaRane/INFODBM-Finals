@@ -43,28 +43,31 @@
             // 
             // returnDateTxt
             // 
-            this.returnDateTxt.Location = new System.Drawing.Point(249, 375);
+            this.returnDateTxt.Location = new System.Drawing.Point(124, 195);
+            this.returnDateTxt.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.returnDateTxt.Name = "returnDateTxt";
-            this.returnDateTxt.Size = new System.Drawing.Size(434, 31);
+            this.returnDateTxt.Size = new System.Drawing.Size(219, 20);
             this.returnDateTxt.TabIndex = 70;
             // 
             // quantityTxt
             // 
-            this.quantityTxt.Location = new System.Drawing.Point(249, 321);
+            this.quantityTxt.Location = new System.Drawing.Point(124, 167);
+            this.quantityTxt.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.quantityTxt.Maximum = new decimal(new int[] {
             9999,
             0,
             0,
             0});
             this.quantityTxt.Name = "quantityTxt";
-            this.quantityTxt.Size = new System.Drawing.Size(434, 31);
+            this.quantityTxt.Size = new System.Drawing.Size(217, 20);
             this.quantityTxt.TabIndex = 69;
             // 
             // saveBtn
             // 
-            this.saveBtn.Location = new System.Drawing.Point(285, 459);
+            this.saveBtn.Location = new System.Drawing.Point(142, 239);
+            this.saveBtn.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.saveBtn.Name = "saveBtn";
-            this.saveBtn.Size = new System.Drawing.Size(188, 57);
+            this.saveBtn.Size = new System.Drawing.Size(94, 30);
             this.saveBtn.TabIndex = 68;
             this.saveBtn.Text = "Save";
             this.saveBtn.UseVisualStyleBackColor = true;
@@ -73,68 +76,76 @@
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(156, 261);
+            this.label9.Location = new System.Drawing.Point(78, 136);
+            this.label9.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(86, 25);
+            this.label9.Size = new System.Drawing.Size(44, 13);
             this.label9.TabIndex = 67;
             this.label9.Text = "Product";
             // 
             // productTxt
             // 
-            this.productTxt.Location = new System.Drawing.Point(249, 258);
+            this.productTxt.Location = new System.Drawing.Point(124, 134);
+            this.productTxt.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.productTxt.Name = "productTxt";
-            this.productTxt.Size = new System.Drawing.Size(434, 31);
+            this.productTxt.Size = new System.Drawing.Size(219, 20);
             this.productTxt.TabIndex = 66;
             // 
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(150, 323);
+            this.label8.Location = new System.Drawing.Point(75, 168);
+            this.label8.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(92, 25);
+            this.label8.Size = new System.Drawing.Size(46, 13);
             this.label8.TabIndex = 65;
             this.label8.Text = "Quantity";
             // 
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(116, 380);
+            this.label7.Location = new System.Drawing.Point(58, 198);
+            this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(127, 25);
+            this.label7.Size = new System.Drawing.Size(65, 13);
             this.label7.TabIndex = 64;
             this.label7.Text = "Return Date";
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(175, 207);
+            this.label2.Location = new System.Drawing.Point(88, 108);
+            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(67, 25);
+            this.label2.Size = new System.Drawing.Size(33, 13);
             this.label2.TabIndex = 63;
             this.label2.Text = "Client";
             // 
             // clientTxt
             // 
-            this.clientTxt.Location = new System.Drawing.Point(249, 204);
+            this.clientTxt.Location = new System.Drawing.Point(124, 106);
+            this.clientTxt.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.clientTxt.Name = "clientTxt";
-            this.clientTxt.Size = new System.Drawing.Size(434, 31);
+            this.clientTxt.Size = new System.Drawing.Size(219, 20);
             this.clientTxt.TabIndex = 62;
+            this.clientTxt.TextChanged += new System.EventHandler(this.clientTxt_TextChanged);
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(277, 102);
+            this.label1.Location = new System.Drawing.Point(138, 53);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(264, 37);
+            this.label1.Size = new System.Drawing.Size(134, 20);
             this.label1.TabIndex = 61;
             this.label1.Text = "Edit Sales Return";
             // 
             // EditSalesReturn
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(840, 708);
+            this.ClientSize = new System.Drawing.Size(420, 368);
             this.Controls.Add(this.returnDateTxt);
             this.Controls.Add(this.quantityTxt);
             this.Controls.Add(this.saveBtn);
@@ -145,6 +156,7 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.clientTxt);
             this.Controls.Add(this.label1);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "EditSalesReturn";
             this.Text = "EditSalesReturn";
             ((System.ComponentModel.ISupportInitialize)(this.quantityTxt)).EndInit();

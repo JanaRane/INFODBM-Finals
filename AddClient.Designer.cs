@@ -44,9 +44,10 @@
             // 
             // saveBtn
             // 
-            this.saveBtn.Location = new System.Drawing.Point(311, 573);
+            this.saveBtn.Location = new System.Drawing.Point(156, 298);
+            this.saveBtn.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.saveBtn.Name = "saveBtn";
-            this.saveBtn.Size = new System.Drawing.Size(188, 57);
+            this.saveBtn.Size = new System.Drawing.Size(94, 30);
             this.saveBtn.TabIndex = 47;
             this.saveBtn.Text = "Save";
             this.saveBtn.UseVisualStyleBackColor = true;
@@ -55,98 +56,109 @@
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(124, 309);
+            this.label9.Location = new System.Drawing.Point(62, 161);
+            this.label9.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(160, 25);
+            this.label9.Size = new System.Drawing.Size(80, 13);
             this.label9.TabIndex = 46;
             this.label9.Text = "Contact Person";
             // 
             // contactPersonTxt
             // 
-            this.contactPersonTxt.Location = new System.Drawing.Point(290, 306);
+            this.contactPersonTxt.Location = new System.Drawing.Point(145, 159);
+            this.contactPersonTxt.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.contactPersonTxt.Name = "contactPersonTxt";
-            this.contactPersonTxt.Size = new System.Drawing.Size(434, 31);
+            this.contactPersonTxt.Size = new System.Drawing.Size(219, 20);
             this.contactPersonTxt.TabIndex = 45;
             // 
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(129, 368);
+            this.label8.Location = new System.Drawing.Point(64, 191);
+            this.label8.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(155, 25);
+            this.label8.Size = new System.Drawing.Size(78, 13);
             this.label8.TabIndex = 44;
             this.label8.Text = "Phone Number";
             // 
             // phoneNumberTxt
             // 
-            this.phoneNumberTxt.Location = new System.Drawing.Point(290, 365);
+            this.phoneNumberTxt.Location = new System.Drawing.Point(145, 190);
+            this.phoneNumberTxt.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.phoneNumberTxt.Name = "phoneNumberTxt";
-            this.phoneNumberTxt.Size = new System.Drawing.Size(434, 31);
+            this.phoneNumberTxt.Size = new System.Drawing.Size(219, 20);
             this.phoneNumberTxt.TabIndex = 43;
             // 
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(219, 428);
+            this.label7.Location = new System.Drawing.Point(110, 223);
+            this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(65, 25);
+            this.label7.Size = new System.Drawing.Size(32, 13);
             this.label7.TabIndex = 42;
             this.label7.Text = "Email";
             // 
             // emailTxt
             // 
-            this.emailTxt.Location = new System.Drawing.Point(290, 425);
+            this.emailTxt.Location = new System.Drawing.Point(145, 221);
+            this.emailTxt.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.emailTxt.Name = "emailTxt";
-            this.emailTxt.Size = new System.Drawing.Size(434, 31);
+            this.emailTxt.Size = new System.Drawing.Size(219, 20);
             this.emailTxt.TabIndex = 41;
             // 
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(193, 487);
+            this.label6.Location = new System.Drawing.Point(96, 253);
+            this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(91, 25);
+            this.label6.Size = new System.Drawing.Size(45, 13);
             this.label6.TabIndex = 40;
             this.label6.Text = "Address";
             // 
             // addressTxt
             // 
-            this.addressTxt.Location = new System.Drawing.Point(290, 484);
+            this.addressTxt.Location = new System.Drawing.Point(145, 252);
+            this.addressTxt.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.addressTxt.Name = "addressTxt";
-            this.addressTxt.Size = new System.Drawing.Size(434, 31);
+            this.addressTxt.Size = new System.Drawing.Size(219, 20);
             this.addressTxt.TabIndex = 39;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(216, 255);
+            this.label2.Location = new System.Drawing.Point(108, 133);
+            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(68, 25);
+            this.label2.Size = new System.Drawing.Size(35, 13);
             this.label2.TabIndex = 38;
             this.label2.Text = "Name";
             // 
             // nameTxt
             // 
-            this.nameTxt.Location = new System.Drawing.Point(290, 252);
+            this.nameTxt.Location = new System.Drawing.Point(145, 131);
+            this.nameTxt.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.nameTxt.Name = "nameTxt";
-            this.nameTxt.Size = new System.Drawing.Size(434, 31);
+            this.nameTxt.Size = new System.Drawing.Size(219, 20);
             this.nameTxt.TabIndex = 37;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(304, 150);
+            this.label1.Location = new System.Drawing.Point(152, 78);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(165, 37);
+            this.label1.Size = new System.Drawing.Size(82, 20);
             this.label1.TabIndex = 36;
             this.label1.Text = "Add Client";
             // 
             // AddClient
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(848, 780);
+            this.ClientSize = new System.Drawing.Size(424, 406);
             this.Controls.Add(this.saveBtn);
             this.Controls.Add(this.label9);
             this.Controls.Add(this.contactPersonTxt);
@@ -159,8 +171,10 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.nameTxt);
             this.Controls.Add(this.label1);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "AddClient";
             this.Text = "AddClient";
+            this.Load += new System.EventHandler(this.AddClient_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

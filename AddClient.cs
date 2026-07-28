@@ -21,5 +21,10 @@ namespace INFODBM_Finals
         {
             this.Close();
         }
+
+        private void AddClient_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

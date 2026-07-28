@@ -21,5 +21,10 @@ namespace INFODBM_Finals
         {
             this.Close();
         }
+
+        private void clientTxt_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
