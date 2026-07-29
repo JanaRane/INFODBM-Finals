@@ -36,10 +36,39 @@ namespace INFODBM_Finals
                 LoadSalesReturns();
                 LoadUsers();
                 SetupStatusPickers();
+                SetupUserFilter();
+                LoadAuditLog();
 
                 ApplyPermissions();
             };
 
+        }
+        private int GetSelectedSalesReturnId()
+        {
+            if (dgvSalesReturns.CurrentRow == null) return -1;
+            return Convert.ToInt32(dgvSalesReturns.CurrentRow.Cells["RID"].Value);
+        }
+
+        private int GetSelectedPurchaseReturnId()
+        {
+            if (dgvPurchaseReturns.CurrentRow == null) return -1;
+            return Convert.ToInt32(dgvPurchaseReturns.CurrentRow.Cells["RID"].Value);
+        }
+        private void LoadAuditLog()
+        {
+            using (var conn = new SqlConnection(ConnString))
+            using (var cmd = new SqlCommand(
+                "SELECT a.AuditID, u.Username, a.ActionType, a.EntityName, " +
+                "a.EntityID, a.ActionDate, a.Details " +
+                "FROM dbo.AuditLog a " +
+                "LEFT JOIN dbo.Users u ON a.UserID = u.UserID " +
+                "ORDER BY a.ActionDate DESC", conn))
+            using (var adapter = new SqlDataAdapter(cmd))
+            {
+                var table = new DataTable();
+                adapter.Fill(table);
+                dgvAuditLog.DataSource = table;
+            }
         }
         private void SetupStatusPickers()
         {
@@ -136,34 +165,24 @@ namespace INFODBM_Finals
         {
             using (var conn = new SqlConnection(ConnString))
             using (var cmd = new SqlCommand(
-                "SELECT r.RID, r.OID, c.CompanyName AS Client, r.ReturnDate " +
-                "FROM dbo.Returns r " +
-                "JOIN dbo.Orders o ON r.OID = o.OID " +
-                "JOIN dbo.Contacts c ON o.ContactID = c.ContactID " +
-                "WHERE o.OrderType = 2 " +
-                "ORDER BY r.RID DESC", conn))
+                "SELECT * FROM dbo.vw_SalesReturnsList ORDER BY RID DESC", conn))
             using (var adapter = new SqlDataAdapter(cmd))
             {
-                var table = new DataTable();
-                adapter.Fill(table);
-                dgvSalesReturns.DataSource = table;
+                var t = new DataTable();
+                adapter.Fill(t);
+                dgvSalesReturns.DataSource = t;
             }
         }
         private void LoadPurchaseReturns()
         {
             using (var conn = new SqlConnection(ConnString))
             using (var cmd = new SqlCommand(
-                "SELECT r.RID, r.OID, c.CompanyName AS Supplier, r.ReturnDate " +
-                "FROM dbo.Returns r " +
-                "JOIN dbo.Orders o ON r.OID = o.OID " +
-                "JOIN dbo.Contacts c ON o.ContactID = c.ContactID " +
-                "WHERE o.OrderType = 1 " +
-                "ORDER BY r.RID DESC", conn))
+                "SELECT * FROM dbo.vw_PurchaseReturnsList ORDER BY RID DESC", conn))
             using (var adapter = new SqlDataAdapter(cmd))
             {
-                var table = new DataTable();
-                adapter.Fill(table);
-                dgvPurchaseReturns.DataSource = table;
+                var t = new DataTable();
+                adapter.Fill(t);
+                dgvPurchaseReturns.DataSource = t;
             }
         }
         private void LoadPurchaseOrders()
@@ -171,15 +190,10 @@ namespace INFODBM_Finals
             string statusFilter = "";
             string chosen = cmbFilterPO.SelectedItem?.ToString();
             if (chosen != null && chosen != "All")
-                statusFilter = "AND s.StatusName = @status";
+                statusFilter = "WHERE Status = @status";
             using (var conn = new SqlConnection(ConnString))
             using (var cmd = new SqlCommand(
-                "SELECT o.OID, c.CompanyName AS Supplier, o.OrderDate, s.StatusName AS Status " +
-                "FROM dbo.Orders o " +
-                "JOIN dbo.Contacts c ON o.ContactID = c.ContactID " +
-                "JOIN dbo.Status s ON o.Status = s.StatusID " +
-                "WHERE o.OrderType = 1 " + statusFilter + " " +
-                "ORDER BY o.OID DESC", conn))
+                "SELECT * FROM dbo.vw_PurchaseOrdersList " + statusFilter + " ORDER BY OID DESC", conn))
             using (var adapter = new SqlDataAdapter(cmd))
             {
                 if (statusFilter != "")
@@ -194,19 +208,16 @@ namespace INFODBM_Finals
             string statusFilter = "";
             string chosen = cmbFilterOrder.SelectedItem?.ToString();
             if (chosen != null && chosen != "All")
-                statusFilter = "AND s.StatusName = @status";
+                statusFilter = "WHERE Status = @status";
+
             using (var conn = new SqlConnection(ConnString))
             using (var cmd = new SqlCommand(
-                "SELECT o.OID, c.CompanyName AS Client, o.OrderDate, s.StatusName AS Status " +
-                "FROM dbo.Orders o " +
-                "JOIN dbo.Contacts c ON o.ContactID = c.ContactID " +
-                "JOIN dbo.Status s ON o.Status = s.StatusID " +
-                "WHERE o.OrderType = 2 " + statusFilter + " " +
-                "ORDER BY o.OID DESC", conn))
+                "SELECT * FROM dbo.vw_SalesOrdersList " + statusFilter + " ORDER BY OID DESC", conn))
             using (var adapter = new SqlDataAdapter(cmd))
             {
                 if (statusFilter != "")
                     cmd.Parameters.Add("@status", SqlDbType.NVarChar, 20).Value = chosen;
+
                 var t = new DataTable();
                 adapter.Fill(t);
                 dgvOrders.DataSource = t;
@@ -292,10 +303,13 @@ namespace INFODBM_Finals
         {
             if (CurrentUser.IsAdmin)
                 return;
-            //SetProductPrices(Admin Only)
+            //SetProductPrices(admin Only)
             btnSetPrice.Enabled = false;
 
-            //Deactivate/Reactivate (Admin only)
+            if (tabControl1.TabPages.Contains(tabAuditLog))
+                tabControl1.TabPages.Remove(tabAuditLog);
+
+            //Deactivate/Reactivate (admin only)
             btnDeactivateProduct.Enabled = false;
             btnReactivateProduct.Enabled = false;
             btnDeactivateSupplier.Enabled = false;
@@ -303,11 +317,12 @@ namespace INFODBM_Finals
             btnDeactivateClient.Enabled = false;
             btnReactivateClient.Enabled = false;
 
-            // User management (Admin only)
+            // User management (admin only)
             btnAddUser.Enabled  = false;
             btnEditUser.Enabled = false;
             btnDeactivateUser.Enabled = false;
             btnReactivateUser.Enabled = false;
+            btnAdjustStock.Enabled = false;
         }
         private void addProductBtn_Click(object sender, EventArgs e)
         {
@@ -443,8 +458,7 @@ namespace INFODBM_Finals
 
         private void editPurchaseReturnBtn_Click(object sender, EventArgs e)
         {
-            EditPurchaseReturn editPurchaseReturnForm = new EditPurchaseReturn();
-            editPurchaseReturnForm.ShowDialog();
+
         }
 
         private void addSalesReturnBtn_Click(object sender, EventArgs e)
@@ -458,8 +472,7 @@ namespace INFODBM_Finals
 
         private void editSalesReturnBtn_Click(object sender, EventArgs e)
         {
-            EditSalesReturn editSalesReturnForm = new EditSalesReturn();
-            editSalesReturnForm.ShowDialog();
+
         }
 
         private void setProductPriceBtn_Click(object sender, EventArgs e)
@@ -1088,6 +1101,73 @@ namespace INFODBM_Finals
                 }
             }
             LoadOrders();
+        }
+
+        private void btnAdjustStock_Click(object sender, EventArgs e)
+        {
+            using (var f = new AdjustStock())
+            {
+                f.ShowDialog();
+            }
+            LoadProducts();
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void btnRefreshAudit_Click(object sender, EventArgs e)
+        {
+            LoadAuditLog();
+        }
+
+        private void btnViewOrderDetails_Click(object sender, EventArgs e)
+        {
+            int id = GetSelectedPurchaseOrderId();
+            if (id == -1) { MessageBox.Show("Select an order first."); return; }
+
+            using (var f = new OrderDetailsView())
+            {
+                f.OrderId = id;
+                f.ShowDialog();
+            }
+        }
+
+        private void btnShowOrderDetails_Click(object sender, EventArgs e)
+        {
+            int id = GetSelectedOrderId();
+            if (id == -1) { MessageBox.Show("Select an order first."); return; }
+
+            using (var f = new OrderDetailsView())
+            {
+                f.OrderId = id;
+                f.ShowDialog();
+            }
+        }
+
+        private void btnViewPurchaseReturnDetails_Click(object sender, EventArgs e)
+        {
+            int id = GetSelectedPurchaseReturnId();
+            if (id == -1) { MessageBox.Show("Select a return first."); return; }
+
+            using (var f = new ReturnDetailsView())
+            {
+                f.ReturnId = id;
+                f.ShowDialog();
+            }
+        }
+
+        private void btnSalesReturnDetails_Click(object sender, EventArgs e)
+        {
+            int id = GetSelectedSalesReturnId();
+            if (id == -1) { MessageBox.Show("Select a return first."); return; }
+
+            using (var f = new ReturnDetailsView())
+            {
+                f.ReturnId = id;
+                f.ShowDialog();
+            }
         }
     }
 }

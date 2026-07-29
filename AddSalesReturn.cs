@@ -17,6 +17,7 @@ namespace INFODBM_Finals
         private static readonly string ConnString = ConfigurationManager.ConnectionStrings["InventoryDb"].ConnectionString;
 
         private DataTable _lines;
+        private int _loadedOrderId = -1;
 
         public AddSalesReturn()
         {
@@ -59,10 +60,34 @@ namespace INFODBM_Finals
                 cmbOrder.SelectedIndex = -1;
             }
         }
+        private int GetReturnableQty(int oid, int productId)
+        {
+            using (var conn = new SqlConnection(ConnString))
+            using (var cmd = new SqlCommand(
+                "SELECT od.Qty - ISNULL(SUM(rd.Qty), 0) " +
+                "FROM dbo.OrderDetails od " +
+                "LEFT JOIN dbo.ReturnDetails rd ON rd.ProductID = od.ProductID " +
+                "    AND rd.RID IN (SELECT RID FROM dbo.Returns WHERE OID = @oid) " +
+                "WHERE od.OID = @oid AND od.ProductID = @pid GROUP BY od.Qty", conn))
+            {
+                cmd.Parameters.Add("@oid", SqlDbType.Int).Value = oid;
+                cmd.Parameters.Add("@pid", SqlDbType.Int).Value = productId;
+                conn.Open();
+                return Convert.ToInt32(cmd.ExecuteScalar() ?? 0);
+            }
+        }
         private void cmbOrder_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cmbOrder.SelectedIndex == -1) return;
-            int oid = Convert.ToInt32(cmbOrder.SelectedValue);
+            int oid;
+            if (cmbOrder.SelectedValue is int i)
+                oid = i;
+            else if (cmbOrder.SelectedValue is DataRowView drv)
+                oid = Convert.ToInt32(drv["OID"]);
+            else
+                return;
+            if (oid == _loadedOrderId) return;
+            _loadedOrderId = oid;
             using (var conn = new SqlConnection(ConnString))
             using (var cmd = new SqlCommand(
                 "SELECT od.ProductID, p.ProductCode FROM dbo.OrderDetails od " +
@@ -109,6 +134,16 @@ namespace INFODBM_Finals
                     return;
                 }
             }
+
+            int oid = Convert.ToInt32(cmbOrder.SelectedValue);
+            int returnable = GetReturnableQty(oid, productId);
+            if ((int)numQty.Value > returnable)
+            {
+                MessageBox.Show("You can only return " + returnable +
+                                " of this product (the rest was already returned or not ordered).");
+                return;
+            }
+
             _lines.Rows.Add(productId, cmbProduct.Text, (int)numQty.Value, chkResellable.Checked);
         }
 
@@ -151,6 +186,11 @@ namespace INFODBM_Finals
                     MessageBox.Show("Could not create return: " + ex.Message);
                 }
             }
+        }
+
+        private void AddSalesReturn_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

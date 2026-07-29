@@ -207,6 +207,12 @@
     <Compile Include="AddUser.Designer.cs">
       <DependentUpon>AddUser.cs</DependentUpon>
     </Compile>
+    <Compile Include="AdjustStock.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AdjustStock.Designer.cs">
+      <DependentUpon>AdjustStock.cs</DependentUpon>
+    </Compile>
     <Compile Include="CurrentUser.cs" />
     <Compile Include="Database.cs" />
     <Compile Include="EditClient.cs">
@@ -227,23 +233,11 @@
     <Compile Include="EditPurchaseOrder.Designer.cs">
       <DependentUpon>EditPurchaseOrder.cs</DependentUpon>
     </Compile>
-    <Compile Include="EditPurchaseReturn.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="EditPurchaseReturn.Designer.cs">
-      <DependentUpon>EditPurchaseReturn.cs</DependentUpon>
-    </Compile>
     <Compile Include="EditSalesOrder.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="EditSalesOrder.Designer.cs">
       <DependentUpon>EditSalesOrder.cs</DependentUpon>
-    </Compile>
-    <Compile Include="EditSalesReturn.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="EditSalesReturn.Designer.cs">
-      <DependentUpon>EditSalesReturn.cs</DependentUpon>
     </Compile>
     <Compile Include="EditSupplier.cs">
       <SubType>Form</SubType>
@@ -269,8 +263,20 @@
     <Compile Include="Login.Designer.cs">
       <DependentUpon>Login.cs</DependentUpon>
     </Compile>
+    <Compile Include="OrderDetailsView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OrderDetailsView.Designer.cs">
+      <DependentUpon>OrderDetailsView.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReturnDetailsView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReturnDetailsView.Designer.cs">
+      <DependentUpon>ReturnDetailsView.cs</DependentUpon>
+    </Compile>
     <Compile Include="SetProductPrice.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -304,6 +310,9 @@
     <EmbeddedResource Include="AddUser.resx">
       <DependentUpon>AddUser.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="AdjustStock.resx">
+      <DependentUpon>AdjustStock.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="EditClient.resx">
       <DependentUpon>EditClient.cs</DependentUpon>
     </EmbeddedResource>
@@ -313,14 +322,8 @@
     <EmbeddedResource Include="EditPurchaseOrder.resx">
       <DependentUpon>EditPurchaseOrder.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="EditPurchaseReturn.resx">
-      <DependentUpon>EditPurchaseReturn.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="EditSalesOrder.resx">
       <DependentUpon>EditSalesOrder.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="EditSalesReturn.resx">
-      <DependentUpon>EditSalesReturn.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="EditSupplier.resx">
       <DependentUpon>EditSupplier.cs</DependentUpon>
@@ -334,6 +337,9 @@
     <EmbeddedResource Include="Login.resx">
       <DependentUpon>Login.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="OrderDetailsView.resx">
+      <DependentUpon>OrderDetailsView.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -343,6 +349,9 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="ReturnDetailsView.resx">
+      <DependentUpon>ReturnDetailsView.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="SetProductPrice.resx">
       <DependentUpon>SetProductPrice.cs</DependentUpon>
     </EmbeddedResource>

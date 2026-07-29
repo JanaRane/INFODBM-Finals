@@ -90,20 +90,23 @@
             // 
             // cmbProduct
             // 
+            this.cmbProduct.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbProduct.FormattingEnabled = true;
             this.cmbProduct.Location = new System.Drawing.Point(56, 77);
             this.cmbProduct.Name = "cmbProduct";
             this.cmbProduct.Size = new System.Drawing.Size(208, 21);
             this.cmbProduct.TabIndex = 65;
+            this.cmbProduct.SelectedIndexChanged += new System.EventHandler(this.cmbOrder_SelectedIndexChanged);
             // 
             // cmbOrder
             // 
+            this.cmbOrder.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbOrder.FormattingEnabled = true;
             this.cmbOrder.Location = new System.Drawing.Point(56, 49);
             this.cmbOrder.Name = "cmbOrder";
             this.cmbOrder.Size = new System.Drawing.Size(208, 21);
             this.cmbOrder.TabIndex = 64;
-            this.cmbOrder.SelectedIndexChanged += new System.EventHandler(this.cmbClient_SelectedIndexChanged);
+            this.cmbOrder.SelectedIndexChanged += new System.EventHandler(this.cmbOrder_SelectedIndexChanged);
             // 
             // dtpOrderDate
             // 
@@ -206,7 +209,7 @@
             this.Controls.Add(this.label7);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "AddPurchaseReturns";
             this.Text = "AddReturns";
             this.Load += new System.EventHandler(this.AddPurchaseReturns_Load);

@@ -30,6 +30,8 @@
         {
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.productsTab = new System.Windows.Forms.TabPage();
+            this.btnReactivateProduct = new System.Windows.Forms.Button();
+            this.btnAddCategory = new System.Windows.Forms.Button();
             this.btnSetPrice = new System.Windows.Forms.Button();
             this.cmbFilter = new System.Windows.Forms.ComboBox();
             this.btnDeactivateProduct = new System.Windows.Forms.Button();
@@ -39,6 +41,7 @@
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.dgvProducts = new System.Windows.Forms.DataGridView();
             this.suppliersTab = new System.Windows.Forms.TabPage();
+            this.btnReactivateSupplier = new System.Windows.Forms.Button();
             this.cmbFilterSupplier = new System.Windows.Forms.ComboBox();
             this.btnDeactivateSupplier = new System.Windows.Forms.Button();
             this.btnEditSupplier = new System.Windows.Forms.Button();
@@ -47,6 +50,7 @@
             this.txtSearchSupplier = new System.Windows.Forms.TextBox();
             this.dgvSuppliers = new System.Windows.Forms.DataGridView();
             this.clientsTab = new System.Windows.Forms.TabPage();
+            this.btnReactivateClient = new System.Windows.Forms.Button();
             this.cmbFilterClient = new System.Windows.Forms.ComboBox();
             this.btnDeactivateClient = new System.Windows.Forms.Button();
             this.btnEditClient = new System.Windows.Forms.Button();
@@ -54,7 +58,19 @@
             this.btnSearchClient = new System.Windows.Forms.Button();
             this.txtSearchClient = new System.Windows.Forms.TextBox();
             this.dgvClients = new System.Windows.Forms.DataGridView();
+            this.purchaseOrdersTab = new System.Windows.Forms.TabPage();
+            this.cmbSetStatusPO = new System.Windows.Forms.ComboBox();
+            this.btnSetStatusPO = new System.Windows.Forms.Button();
+            this.cmbFilterPO = new System.Windows.Forms.ComboBox();
+            this.btnDeletePurchaseOrder = new System.Windows.Forms.Button();
+            this.btnEditPurchaseOrder = new System.Windows.Forms.Button();
+            this.btnPurchaseOrder = new System.Windows.Forms.Button();
+            this.btnSearchPO = new System.Windows.Forms.Button();
+            this.txtSearchPO = new System.Windows.Forms.TextBox();
+            this.dgvPurchaseOrders = new System.Windows.Forms.DataGridView();
             this.salesOrdersTab = new System.Windows.Forms.TabPage();
+            this.btnSetStatusSO = new System.Windows.Forms.Button();
+            this.cmbSetStatusSO = new System.Windows.Forms.ComboBox();
             this.cmbFilterOrder = new System.Windows.Forms.ComboBox();
             this.btnDeleteSalesOrder = new System.Windows.Forms.Button();
             this.btnEditSalesOrder = new System.Windows.Forms.Button();
@@ -81,31 +97,23 @@
             this.btnGenerateReport = new System.Windows.Forms.Button();
             this.dgvReport = new System.Windows.Forms.DataGridView();
             this.usersTab = new System.Windows.Forms.TabPage();
+            this.btnReactivateUser = new System.Windows.Forms.Button();
             this.cmbFilterUser = new System.Windows.Forms.ComboBox();
+            this.btnDeactivateUser = new System.Windows.Forms.Button();
             this.btnEditUser = new System.Windows.Forms.Button();
             this.btnAddUser = new System.Windows.Forms.Button();
             this.btnSearchUser = new System.Windows.Forms.Button();
             this.txtSearchUser = new System.Windows.Forms.TextBox();
             this.dgvUsers = new System.Windows.Forms.DataGridView();
             this.comboBox2 = new System.Windows.Forms.ComboBox();
-            this.btnAddCategory = new System.Windows.Forms.Button();
-            this.btnReactivateProduct = new System.Windows.Forms.Button();
-            this.btnReactivateSupplier = new System.Windows.Forms.Button();
-            this.btnReactivateClient = new System.Windows.Forms.Button();
-            this.btnDeactivateUser = new System.Windows.Forms.Button();
-            this.btnReactivateUser = new System.Windows.Forms.Button();
-            this.dgvPurchaseOrders = new System.Windows.Forms.DataGridView();
-            this.txtSearchPO = new System.Windows.Forms.TextBox();
-            this.btnSearchPO = new System.Windows.Forms.Button();
-            this.btnPurchaseOrder = new System.Windows.Forms.Button();
-            this.btnEditPurchaseOrder = new System.Windows.Forms.Button();
-            this.btnDeletePurchaseOrder = new System.Windows.Forms.Button();
-            this.btnSetStatusPO = new System.Windows.Forms.Button();
-            this.purchaseOrdersTab = new System.Windows.Forms.TabPage();
-            this.cmbFilterPO = new System.Windows.Forms.ComboBox();
-            this.cmbSetStatusPO = new System.Windows.Forms.ComboBox();
-            this.cmbSetStatusSO = new System.Windows.Forms.ComboBox();
-            this.btnSetStatusSO = new System.Windows.Forms.Button();
+            this.btnAdjustStock = new System.Windows.Forms.Button();
+            this.tabAuditLog = new System.Windows.Forms.TabPage();
+            this.dgvAuditLog = new System.Windows.Forms.DataGridView();
+            this.btnRefreshAudit = new System.Windows.Forms.Button();
+            this.btnViewPODetails = new System.Windows.Forms.Button();
+            this.btnShowOrderDetails = new System.Windows.Forms.Button();
+            this.btnViewPurchaseReturnDetails = new System.Windows.Forms.Button();
+            this.btnSalesReturnDetails = new System.Windows.Forms.Button();
             this.tabControl1.SuspendLayout();
             this.productsTab.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).BeginInit();
@@ -113,6 +121,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvSuppliers)).BeginInit();
             this.clientsTab.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvClients)).BeginInit();
+            this.purchaseOrdersTab.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPurchaseOrders)).BeginInit();
             this.salesOrdersTab.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvOrders)).BeginInit();
             this.purchaseReturnsTab.SuspendLayout();
@@ -123,8 +133,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvReport)).BeginInit();
             this.usersTab.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUsers)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvPurchaseOrders)).BeginInit();
-            this.purchaseOrdersTab.SuspendLayout();
+            this.tabAuditLog.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAuditLog)).BeginInit();
             this.SuspendLayout();
             // 
             // tabControl1
@@ -138,6 +148,7 @@
             this.tabControl1.Controls.Add(this.salesReturnsTab);
             this.tabControl1.Controls.Add(this.reportsTab);
             this.tabControl1.Controls.Add(this.usersTab);
+            this.tabControl1.Controls.Add(this.tabAuditLog);
             this.tabControl1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tabControl1.Location = new System.Drawing.Point(18, 22);
             this.tabControl1.Margin = new System.Windows.Forms.Padding(2);
@@ -149,6 +160,7 @@
             // 
             // productsTab
             // 
+            this.productsTab.Controls.Add(this.btnAdjustStock);
             this.productsTab.Controls.Add(this.btnReactivateProduct);
             this.productsTab.Controls.Add(this.btnAddCategory);
             this.productsTab.Controls.Add(this.btnSetPrice);
@@ -159,14 +171,36 @@
             this.productsTab.Controls.Add(this.btnSearch);
             this.productsTab.Controls.Add(this.txtSearch);
             this.productsTab.Controls.Add(this.dgvProducts);
-            this.productsTab.Location = new System.Drawing.Point(4, 25);
+            this.productsTab.Location = new System.Drawing.Point(4, 46);
             this.productsTab.Margin = new System.Windows.Forms.Padding(2);
             this.productsTab.Name = "productsTab";
             this.productsTab.Padding = new System.Windows.Forms.Padding(2);
-            this.productsTab.Size = new System.Drawing.Size(722, 470);
+            this.productsTab.Size = new System.Drawing.Size(722, 449);
             this.productsTab.TabIndex = 0;
             this.productsTab.Text = "Products";
             this.productsTab.UseVisualStyleBackColor = true;
+            // 
+            // btnReactivateProduct
+            // 
+            this.btnReactivateProduct.Location = new System.Drawing.Point(458, 423);
+            this.btnReactivateProduct.Margin = new System.Windows.Forms.Padding(2);
+            this.btnReactivateProduct.Name = "btnReactivateProduct";
+            this.btnReactivateProduct.Size = new System.Drawing.Size(136, 32);
+            this.btnReactivateProduct.TabIndex = 22;
+            this.btnReactivateProduct.Text = "Reactivate Product";
+            this.btnReactivateProduct.UseVisualStyleBackColor = true;
+            this.btnReactivateProduct.Click += new System.EventHandler(this.btnReactivateProduct_Click);
+            // 
+            // btnAddCategory
+            // 
+            this.btnAddCategory.Location = new System.Drawing.Point(123, 423);
+            this.btnAddCategory.Margin = new System.Windows.Forms.Padding(2);
+            this.btnAddCategory.Name = "btnAddCategory";
+            this.btnAddCategory.Size = new System.Drawing.Size(129, 32);
+            this.btnAddCategory.TabIndex = 24;
+            this.btnAddCategory.Text = "Add Category";
+            this.btnAddCategory.UseVisualStyleBackColor = true;
+            this.btnAddCategory.Click += new System.EventHandler(this.button1_Click);
             // 
             // btnSetPrice
             // 
@@ -280,6 +314,17 @@
             this.suppliersTab.UseVisualStyleBackColor = true;
             this.suppliersTab.Click += new System.EventHandler(this.suppliersTab_Click);
             // 
+            // btnReactivateSupplier
+            // 
+            this.btnReactivateSupplier.Location = new System.Drawing.Point(552, 393);
+            this.btnReactivateSupplier.Margin = new System.Windows.Forms.Padding(2);
+            this.btnReactivateSupplier.Name = "btnReactivateSupplier";
+            this.btnReactivateSupplier.Size = new System.Drawing.Size(142, 32);
+            this.btnReactivateSupplier.TabIndex = 30;
+            this.btnReactivateSupplier.Text = "Reactivate Supplier";
+            this.btnReactivateSupplier.UseVisualStyleBackColor = true;
+            this.btnReactivateSupplier.Click += new System.EventHandler(this.btnReactivateSupplier_Click);
+            // 
             // cmbFilterSupplier
             // 
             this.cmbFilterSupplier.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -381,6 +426,17 @@
             this.clientsTab.Text = "Clients";
             this.clientsTab.UseVisualStyleBackColor = true;
             // 
+            // btnReactivateClient
+            // 
+            this.btnReactivateClient.Location = new System.Drawing.Point(544, 392);
+            this.btnReactivateClient.Margin = new System.Windows.Forms.Padding(2);
+            this.btnReactivateClient.Name = "btnReactivateClient";
+            this.btnReactivateClient.Size = new System.Drawing.Size(129, 32);
+            this.btnReactivateClient.TabIndex = 30;
+            this.btnReactivateClient.Text = "Reactivate Client";
+            this.btnReactivateClient.UseVisualStyleBackColor = true;
+            this.btnReactivateClient.Click += new System.EventHandler(this.btnReactivateClient_Click);
+            // 
             // cmbFilterClient
             // 
             this.cmbFilterClient.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -458,8 +514,133 @@
             this.dgvClients.Size = new System.Drawing.Size(688, 302);
             this.dgvClients.TabIndex = 23;
             // 
+            // purchaseOrdersTab
+            // 
+            this.purchaseOrdersTab.Controls.Add(this.btnViewPODetails);
+            this.purchaseOrdersTab.Controls.Add(this.cmbSetStatusPO);
+            this.purchaseOrdersTab.Controls.Add(this.btnSetStatusPO);
+            this.purchaseOrdersTab.Controls.Add(this.cmbFilterPO);
+            this.purchaseOrdersTab.Controls.Add(this.btnDeletePurchaseOrder);
+            this.purchaseOrdersTab.Controls.Add(this.btnEditPurchaseOrder);
+            this.purchaseOrdersTab.Controls.Add(this.btnPurchaseOrder);
+            this.purchaseOrdersTab.Controls.Add(this.btnSearchPO);
+            this.purchaseOrdersTab.Controls.Add(this.txtSearchPO);
+            this.purchaseOrdersTab.Controls.Add(this.dgvPurchaseOrders);
+            this.purchaseOrdersTab.Location = new System.Drawing.Point(4, 46);
+            this.purchaseOrdersTab.Margin = new System.Windows.Forms.Padding(2);
+            this.purchaseOrdersTab.Name = "purchaseOrdersTab";
+            this.purchaseOrdersTab.Padding = new System.Windows.Forms.Padding(2);
+            this.purchaseOrdersTab.Size = new System.Drawing.Size(722, 449);
+            this.purchaseOrdersTab.TabIndex = 3;
+            this.purchaseOrdersTab.Text = "Purchase Orders";
+            this.purchaseOrdersTab.UseVisualStyleBackColor = true;
+            // 
+            // cmbSetStatusPO
+            // 
+            this.cmbSetStatusPO.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbSetStatusPO.FormattingEnabled = true;
+            this.cmbSetStatusPO.Location = new System.Drawing.Point(496, 41);
+            this.cmbSetStatusPO.Margin = new System.Windows.Forms.Padding(2);
+            this.cmbSetStatusPO.Name = "cmbSetStatusPO";
+            this.cmbSetStatusPO.Size = new System.Drawing.Size(96, 21);
+            this.cmbSetStatusPO.TabIndex = 31;
+            this.cmbSetStatusPO.Text = "Status";
+            // 
+            // btnSetStatusPO
+            // 
+            this.btnSetStatusPO.Location = new System.Drawing.Point(538, 378);
+            this.btnSetStatusPO.Margin = new System.Windows.Forms.Padding(2);
+            this.btnSetStatusPO.Name = "btnSetStatusPO";
+            this.btnSetStatusPO.Size = new System.Drawing.Size(163, 32);
+            this.btnSetStatusPO.TabIndex = 30;
+            this.btnSetStatusPO.Text = "Set Status";
+            this.btnSetStatusPO.UseVisualStyleBackColor = true;
+            this.btnSetStatusPO.Click += new System.EventHandler(this.btnSetStatusPO_Click);
+            // 
+            // cmbFilterPO
+            // 
+            this.cmbFilterPO.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbFilterPO.FormattingEnabled = true;
+            this.cmbFilterPO.Location = new System.Drawing.Point(607, 41);
+            this.cmbFilterPO.Margin = new System.Windows.Forms.Padding(2);
+            this.cmbFilterPO.Name = "cmbFilterPO";
+            this.cmbFilterPO.Size = new System.Drawing.Size(96, 21);
+            this.cmbFilterPO.TabIndex = 29;
+            this.cmbFilterPO.Text = "Filter";
+            this.cmbFilterPO.SelectedIndexChanged += new System.EventHandler(this.cmbFilterPO_SelectedIndexChanged);
+            // 
+            // btnDeletePurchaseOrder
+            // 
+            this.btnDeletePurchaseOrder.Location = new System.Drawing.Point(356, 378);
+            this.btnDeletePurchaseOrder.Margin = new System.Windows.Forms.Padding(2);
+            this.btnDeletePurchaseOrder.Name = "btnDeletePurchaseOrder";
+            this.btnDeletePurchaseOrder.Size = new System.Drawing.Size(163, 32);
+            this.btnDeletePurchaseOrder.TabIndex = 28;
+            this.btnDeletePurchaseOrder.Text = "Delete Purchase Order";
+            this.btnDeletePurchaseOrder.UseVisualStyleBackColor = true;
+            this.btnDeletePurchaseOrder.Click += new System.EventHandler(this.btnDeletePurchaseOrder_Click);
+            // 
+            // btnEditPurchaseOrder
+            // 
+            this.btnEditPurchaseOrder.Location = new System.Drawing.Point(186, 378);
+            this.btnEditPurchaseOrder.Margin = new System.Windows.Forms.Padding(2);
+            this.btnEditPurchaseOrder.Name = "btnEditPurchaseOrder";
+            this.btnEditPurchaseOrder.Size = new System.Drawing.Size(150, 32);
+            this.btnEditPurchaseOrder.TabIndex = 27;
+            this.btnEditPurchaseOrder.Text = "Edit Purchase Order";
+            this.btnEditPurchaseOrder.UseVisualStyleBackColor = true;
+            this.btnEditPurchaseOrder.Click += new System.EventHandler(this.editPurchaseOrderBtn_Click);
+            // 
+            // btnPurchaseOrder
+            // 
+            this.btnPurchaseOrder.Location = new System.Drawing.Point(17, 378);
+            this.btnPurchaseOrder.Margin = new System.Windows.Forms.Padding(2);
+            this.btnPurchaseOrder.Name = "btnPurchaseOrder";
+            this.btnPurchaseOrder.Size = new System.Drawing.Size(150, 32);
+            this.btnPurchaseOrder.TabIndex = 26;
+            this.btnPurchaseOrder.Text = "Add Purchase Order";
+            this.btnPurchaseOrder.UseVisualStyleBackColor = true;
+            this.btnPurchaseOrder.Click += new System.EventHandler(this.addPurchaseOrderBtn_Click);
+            // 
+            // btnSearchPO
+            // 
+            this.btnSearchPO.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSearchPO.Location = new System.Drawing.Point(312, 38);
+            this.btnSearchPO.Margin = new System.Windows.Forms.Padding(2);
+            this.btnSearchPO.Name = "btnSearchPO";
+            this.btnSearchPO.Size = new System.Drawing.Size(96, 20);
+            this.btnSearchPO.TabIndex = 25;
+            this.btnSearchPO.Text = "Search";
+            this.btnSearchPO.UseVisualStyleBackColor = true;
+            this.btnSearchPO.Click += new System.EventHandler(this.btnSearchPO_Click);
+            // 
+            // txtSearchPO
+            // 
+            this.txtSearchPO.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSearchPO.Location = new System.Drawing.Point(17, 38);
+            this.txtSearchPO.Margin = new System.Windows.Forms.Padding(2);
+            this.txtSearchPO.Name = "txtSearchPO";
+            this.txtSearchPO.Size = new System.Drawing.Size(288, 23);
+            this.txtSearchPO.TabIndex = 24;
+            this.txtSearchPO.TextChanged += new System.EventHandler(this.txtSearchPO_TextChanged);
+            // 
+            // dgvPurchaseOrders
+            // 
+            this.dgvPurchaseOrders.AllowUserToAddRows = false;
+            this.dgvPurchaseOrders.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvPurchaseOrders.Location = new System.Drawing.Point(17, 72);
+            this.dgvPurchaseOrders.Margin = new System.Windows.Forms.Padding(2);
+            this.dgvPurchaseOrders.Name = "dgvPurchaseOrders";
+            this.dgvPurchaseOrders.ReadOnly = true;
+            this.dgvPurchaseOrders.RowHeadersWidth = 82;
+            this.dgvPurchaseOrders.RowTemplate.Height = 33;
+            this.dgvPurchaseOrders.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvPurchaseOrders.Size = new System.Drawing.Size(684, 302);
+            this.dgvPurchaseOrders.TabIndex = 23;
+            // 
             // salesOrdersTab
             // 
+            this.salesOrdersTab.Controls.Add(this.btnShowOrderDetails);
             this.salesOrdersTab.Controls.Add(this.btnSetStatusSO);
             this.salesOrdersTab.Controls.Add(this.cmbSetStatusSO);
             this.salesOrdersTab.Controls.Add(this.cmbFilterOrder);
@@ -469,15 +650,37 @@
             this.salesOrdersTab.Controls.Add(this.btnSearchOrder);
             this.salesOrdersTab.Controls.Add(this.txtSearchOrder);
             this.salesOrdersTab.Controls.Add(this.dgvOrders);
-            this.salesOrdersTab.Location = new System.Drawing.Point(4, 25);
+            this.salesOrdersTab.Location = new System.Drawing.Point(4, 46);
             this.salesOrdersTab.Margin = new System.Windows.Forms.Padding(2);
             this.salesOrdersTab.Name = "salesOrdersTab";
             this.salesOrdersTab.Padding = new System.Windows.Forms.Padding(2);
-            this.salesOrdersTab.Size = new System.Drawing.Size(722, 470);
+            this.salesOrdersTab.Size = new System.Drawing.Size(722, 449);
             this.salesOrdersTab.TabIndex = 4;
             this.salesOrdersTab.Text = "Sales Orders";
             this.salesOrdersTab.UseVisualStyleBackColor = true;
             this.salesOrdersTab.Click += new System.EventHandler(this.salesOrdersTab_Click);
+            // 
+            // btnSetStatusSO
+            // 
+            this.btnSetStatusSO.Location = new System.Drawing.Point(538, 378);
+            this.btnSetStatusSO.Margin = new System.Windows.Forms.Padding(2);
+            this.btnSetStatusSO.Name = "btnSetStatusSO";
+            this.btnSetStatusSO.Size = new System.Drawing.Size(144, 32);
+            this.btnSetStatusSO.TabIndex = 31;
+            this.btnSetStatusSO.Text = "Set Status";
+            this.btnSetStatusSO.UseVisualStyleBackColor = true;
+            this.btnSetStatusSO.Click += new System.EventHandler(this.btnSetStatusSO_Click);
+            // 
+            // cmbSetStatusSO
+            // 
+            this.cmbSetStatusSO.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.875F);
+            this.cmbSetStatusSO.FormattingEnabled = true;
+            this.cmbSetStatusSO.Location = new System.Drawing.Point(455, 39);
+            this.cmbSetStatusSO.Margin = new System.Windows.Forms.Padding(2);
+            this.cmbSetStatusSO.Name = "cmbSetStatusSO";
+            this.cmbSetStatusSO.Size = new System.Drawing.Size(122, 25);
+            this.cmbSetStatusSO.TabIndex = 30;
+            this.cmbSetStatusSO.Text = "Status";
             // 
             // cmbFilterOrder
             // 
@@ -493,7 +696,7 @@
             // 
             // btnDeleteSalesOrder
             // 
-            this.btnDeleteSalesOrder.Location = new System.Drawing.Point(365, 400);
+            this.btnDeleteSalesOrder.Location = new System.Drawing.Point(365, 378);
             this.btnDeleteSalesOrder.Margin = new System.Windows.Forms.Padding(2);
             this.btnDeleteSalesOrder.Name = "btnDeleteSalesOrder";
             this.btnDeleteSalesOrder.Size = new System.Drawing.Size(144, 32);
@@ -504,7 +707,7 @@
             // 
             // btnEditSalesOrder
             // 
-            this.btnEditSalesOrder.Location = new System.Drawing.Point(204, 400);
+            this.btnEditSalesOrder.Location = new System.Drawing.Point(204, 378);
             this.btnEditSalesOrder.Margin = new System.Windows.Forms.Padding(2);
             this.btnEditSalesOrder.Name = "btnEditSalesOrder";
             this.btnEditSalesOrder.Size = new System.Drawing.Size(129, 32);
@@ -515,7 +718,7 @@
             // 
             // btnAddSalesOrder
             // 
-            this.btnAddSalesOrder.Location = new System.Drawing.Point(43, 400);
+            this.btnAddSalesOrder.Location = new System.Drawing.Point(43, 378);
             this.btnAddSalesOrder.Margin = new System.Windows.Forms.Padding(2);
             this.btnAddSalesOrder.Name = "btnAddSalesOrder";
             this.btnAddSalesOrder.Size = new System.Drawing.Size(129, 32);
@@ -563,15 +766,16 @@
             // 
             // purchaseReturnsTab
             // 
+            this.purchaseReturnsTab.Controls.Add(this.btnViewPurchaseReturnDetails);
             this.purchaseReturnsTab.Controls.Add(this.btnAddPurchaseReturn);
             this.purchaseReturnsTab.Controls.Add(this.btnSearchPR);
             this.purchaseReturnsTab.Controls.Add(this.txtSearchPR);
             this.purchaseReturnsTab.Controls.Add(this.dgvPurchaseReturns);
-            this.purchaseReturnsTab.Location = new System.Drawing.Point(4, 25);
+            this.purchaseReturnsTab.Location = new System.Drawing.Point(4, 46);
             this.purchaseReturnsTab.Margin = new System.Windows.Forms.Padding(2);
             this.purchaseReturnsTab.Name = "purchaseReturnsTab";
             this.purchaseReturnsTab.Padding = new System.Windows.Forms.Padding(2);
-            this.purchaseReturnsTab.Size = new System.Drawing.Size(722, 470);
+            this.purchaseReturnsTab.Size = new System.Drawing.Size(722, 449);
             this.purchaseReturnsTab.TabIndex = 6;
             this.purchaseReturnsTab.Text = "Purchase Returns";
             this.purchaseReturnsTab.UseVisualStyleBackColor = true;
@@ -579,7 +783,7 @@
             // 
             // btnAddPurchaseReturn
             // 
-            this.btnAddPurchaseReturn.Location = new System.Drawing.Point(246, 397);
+            this.btnAddPurchaseReturn.Location = new System.Drawing.Point(158, 393);
             this.btnAddPurchaseReturn.Margin = new System.Windows.Forms.Padding(2);
             this.btnAddPurchaseReturn.Name = "btnAddPurchaseReturn";
             this.btnAddPurchaseReturn.Size = new System.Drawing.Size(213, 32);
@@ -622,15 +826,16 @@
             // 
             // salesReturnsTab
             // 
+            this.salesReturnsTab.Controls.Add(this.btnSalesReturnDetails);
             this.salesReturnsTab.Controls.Add(this.btnAddSalesReturn);
             this.salesReturnsTab.Controls.Add(this.btnSearchSR);
             this.salesReturnsTab.Controls.Add(this.txtSearchSR);
             this.salesReturnsTab.Controls.Add(this.dgvSalesReturns);
-            this.salesReturnsTab.Location = new System.Drawing.Point(4, 25);
+            this.salesReturnsTab.Location = new System.Drawing.Point(4, 46);
             this.salesReturnsTab.Margin = new System.Windows.Forms.Padding(2);
             this.salesReturnsTab.Name = "salesReturnsTab";
             this.salesReturnsTab.Padding = new System.Windows.Forms.Padding(2);
-            this.salesReturnsTab.Size = new System.Drawing.Size(722, 470);
+            this.salesReturnsTab.Size = new System.Drawing.Size(722, 449);
             this.salesReturnsTab.TabIndex = 7;
             this.salesReturnsTab.Text = "Sales Returns";
             this.salesReturnsTab.UseVisualStyleBackColor = true;
@@ -638,7 +843,7 @@
             // 
             // btnAddSalesReturn
             // 
-            this.btnAddSalesReturn.Location = new System.Drawing.Point(295, 398);
+            this.btnAddSalesReturn.Location = new System.Drawing.Point(164, 393);
             this.btnAddSalesReturn.Margin = new System.Windows.Forms.Padding(2);
             this.btnAddSalesReturn.Name = "btnAddSalesReturn";
             this.btnAddSalesReturn.Size = new System.Drawing.Size(152, 32);
@@ -783,6 +988,17 @@
             this.usersTab.Text = "Users";
             this.usersTab.UseVisualStyleBackColor = true;
             // 
+            // btnReactivateUser
+            // 
+            this.btnReactivateUser.Location = new System.Drawing.Point(554, 398);
+            this.btnReactivateUser.Margin = new System.Windows.Forms.Padding(2);
+            this.btnReactivateUser.Name = "btnReactivateUser";
+            this.btnReactivateUser.Size = new System.Drawing.Size(129, 32);
+            this.btnReactivateUser.TabIndex = 30;
+            this.btnReactivateUser.Text = "Reactivate User";
+            this.btnReactivateUser.UseVisualStyleBackColor = true;
+            this.btnReactivateUser.Click += new System.EventHandler(this.btnReactivateUser_Click);
+            // 
             // cmbFilterUser
             // 
             this.cmbFilterUser.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -794,6 +1010,17 @@
             this.cmbFilterUser.TabIndex = 29;
             this.cmbFilterUser.Text = "Filter";
             this.cmbFilterUser.SelectedIndexChanged += new System.EventHandler(this.cmbFilterUser_SelectedIndexChanged);
+            // 
+            // btnDeactivateUser
+            // 
+            this.btnDeactivateUser.Location = new System.Drawing.Point(388, 398);
+            this.btnDeactivateUser.Margin = new System.Windows.Forms.Padding(2);
+            this.btnDeactivateUser.Name = "btnDeactivateUser";
+            this.btnDeactivateUser.Size = new System.Drawing.Size(129, 32);
+            this.btnDeactivateUser.TabIndex = 28;
+            this.btnDeactivateUser.Text = "Deactivate User";
+            this.btnDeactivateUser.UseVisualStyleBackColor = true;
+            this.btnDeactivateUser.Click += new System.EventHandler(this.btnDeactivateUser_Click);
             // 
             // btnEditUser
             // 
@@ -856,222 +1083,99 @@
             this.comboBox2.Size = new System.Drawing.Size(71, 21);
             this.comboBox2.TabIndex = 32;
             // 
-            // btnAddCategory
+            // btnAdjustStock
             // 
-            this.btnAddCategory.Location = new System.Drawing.Point(123, 423);
-            this.btnAddCategory.Margin = new System.Windows.Forms.Padding(2);
-            this.btnAddCategory.Name = "btnAddCategory";
-            this.btnAddCategory.Size = new System.Drawing.Size(129, 32);
-            this.btnAddCategory.TabIndex = 24;
-            this.btnAddCategory.Text = "Add Category";
-            this.btnAddCategory.UseVisualStyleBackColor = true;
-            this.btnAddCategory.Click += new System.EventHandler(this.button1_Click);
+            this.btnAdjustStock.Location = new System.Drawing.Point(295, 423);
+            this.btnAdjustStock.Margin = new System.Windows.Forms.Padding(2);
+            this.btnAdjustStock.Name = "btnAdjustStock";
+            this.btnAdjustStock.Size = new System.Drawing.Size(136, 32);
+            this.btnAdjustStock.TabIndex = 25;
+            this.btnAdjustStock.Text = "Stock Adjustment";
+            this.btnAdjustStock.UseVisualStyleBackColor = true;
+            this.btnAdjustStock.Click += new System.EventHandler(this.btnAdjustStock_Click);
             // 
-            // btnReactivateProduct
+            // tabAuditLog
             // 
-            this.btnReactivateProduct.Location = new System.Drawing.Point(458, 423);
-            this.btnReactivateProduct.Margin = new System.Windows.Forms.Padding(2);
-            this.btnReactivateProduct.Name = "btnReactivateProduct";
-            this.btnReactivateProduct.Size = new System.Drawing.Size(136, 32);
-            this.btnReactivateProduct.TabIndex = 22;
-            this.btnReactivateProduct.Text = "Reactivate Product";
-            this.btnReactivateProduct.UseVisualStyleBackColor = true;
-            this.btnReactivateProduct.Click += new System.EventHandler(this.btnReactivateProduct_Click);
+            this.tabAuditLog.Controls.Add(this.btnRefreshAudit);
+            this.tabAuditLog.Controls.Add(this.dgvAuditLog);
+            this.tabAuditLog.Location = new System.Drawing.Point(4, 46);
+            this.tabAuditLog.Name = "tabAuditLog";
+            this.tabAuditLog.Padding = new System.Windows.Forms.Padding(3);
+            this.tabAuditLog.Size = new System.Drawing.Size(722, 449);
+            this.tabAuditLog.TabIndex = 9;
+            this.tabAuditLog.Text = "Audit Log";
+            this.tabAuditLog.UseVisualStyleBackColor = true;
             // 
-            // btnReactivateSupplier
+            // dgvAuditLog
             // 
-            this.btnReactivateSupplier.Location = new System.Drawing.Point(552, 393);
-            this.btnReactivateSupplier.Margin = new System.Windows.Forms.Padding(2);
-            this.btnReactivateSupplier.Name = "btnReactivateSupplier";
-            this.btnReactivateSupplier.Size = new System.Drawing.Size(142, 32);
-            this.btnReactivateSupplier.TabIndex = 30;
-            this.btnReactivateSupplier.Text = "Reactivate Supplier";
-            this.btnReactivateSupplier.UseVisualStyleBackColor = true;
-            this.btnReactivateSupplier.Click += new System.EventHandler(this.btnReactivateSupplier_Click);
+            this.dgvAuditLog.AllowUserToAddRows = false;
+            this.dgvAuditLog.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvAuditLog.Location = new System.Drawing.Point(6, 6);
+            this.dgvAuditLog.Name = "dgvAuditLog";
+            this.dgvAuditLog.ReadOnly = true;
+            this.dgvAuditLog.Size = new System.Drawing.Size(710, 395);
+            this.dgvAuditLog.TabIndex = 0;
+            this.dgvAuditLog.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
-            // btnReactivateClient
+            // btnRefreshAudit
             // 
-            this.btnReactivateClient.Location = new System.Drawing.Point(544, 392);
-            this.btnReactivateClient.Margin = new System.Windows.Forms.Padding(2);
-            this.btnReactivateClient.Name = "btnReactivateClient";
-            this.btnReactivateClient.Size = new System.Drawing.Size(129, 32);
-            this.btnReactivateClient.TabIndex = 30;
-            this.btnReactivateClient.Text = "Reactivate Client";
-            this.btnReactivateClient.UseVisualStyleBackColor = true;
-            this.btnReactivateClient.Click += new System.EventHandler(this.btnReactivateClient_Click);
+            this.btnRefreshAudit.Location = new System.Drawing.Point(256, 407);
+            this.btnRefreshAudit.Name = "btnRefreshAudit";
+            this.btnRefreshAudit.Size = new System.Drawing.Size(213, 25);
+            this.btnRefreshAudit.TabIndex = 1;
+            this.btnRefreshAudit.Text = "Refresh";
+            this.btnRefreshAudit.UseVisualStyleBackColor = true;
+            this.btnRefreshAudit.Click += new System.EventHandler(this.btnRefreshAudit_Click);
             // 
-            // btnDeactivateUser
+            // btnViewPODetails
             // 
-            this.btnDeactivateUser.Location = new System.Drawing.Point(388, 398);
-            this.btnDeactivateUser.Margin = new System.Windows.Forms.Padding(2);
-            this.btnDeactivateUser.Name = "btnDeactivateUser";
-            this.btnDeactivateUser.Size = new System.Drawing.Size(129, 32);
-            this.btnDeactivateUser.TabIndex = 28;
-            this.btnDeactivateUser.Text = "Deactivate User";
-            this.btnDeactivateUser.UseVisualStyleBackColor = true;
-            this.btnDeactivateUser.Click += new System.EventHandler(this.btnDeactivateUser_Click);
+            this.btnViewPODetails.Location = new System.Drawing.Point(275, 413);
+            this.btnViewPODetails.Margin = new System.Windows.Forms.Padding(2);
+            this.btnViewPODetails.Name = "btnViewPODetails";
+            this.btnViewPODetails.Size = new System.Drawing.Size(150, 32);
+            this.btnViewPODetails.TabIndex = 32;
+            this.btnViewPODetails.Text = "View Order Details";
+            this.btnViewPODetails.UseVisualStyleBackColor = true;
+            this.btnViewPODetails.Click += new System.EventHandler(this.btnViewOrderDetails_Click);
             // 
-            // btnReactivateUser
+            // btnShowOrderDetails
             // 
-            this.btnReactivateUser.Location = new System.Drawing.Point(554, 398);
-            this.btnReactivateUser.Margin = new System.Windows.Forms.Padding(2);
-            this.btnReactivateUser.Name = "btnReactivateUser";
-            this.btnReactivateUser.Size = new System.Drawing.Size(129, 32);
-            this.btnReactivateUser.TabIndex = 30;
-            this.btnReactivateUser.Text = "Reactivate User";
-            this.btnReactivateUser.UseVisualStyleBackColor = true;
-            this.btnReactivateUser.Click += new System.EventHandler(this.btnReactivateUser_Click);
+            this.btnShowOrderDetails.Location = new System.Drawing.Point(276, 413);
+            this.btnShowOrderDetails.Margin = new System.Windows.Forms.Padding(2);
+            this.btnShowOrderDetails.Name = "btnShowOrderDetails";
+            this.btnShowOrderDetails.Size = new System.Drawing.Size(150, 32);
+            this.btnShowOrderDetails.TabIndex = 33;
+            this.btnShowOrderDetails.Text = "View Order Details";
+            this.btnShowOrderDetails.UseVisualStyleBackColor = true;
+            this.btnShowOrderDetails.Click += new System.EventHandler(this.btnShowOrderDetails_Click);
             // 
-            // dgvPurchaseOrders
+            // btnViewPurchaseReturnDetails
             // 
-            this.dgvPurchaseOrders.AllowUserToAddRows = false;
-            this.dgvPurchaseOrders.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvPurchaseOrders.Location = new System.Drawing.Point(17, 72);
-            this.dgvPurchaseOrders.Margin = new System.Windows.Forms.Padding(2);
-            this.dgvPurchaseOrders.Name = "dgvPurchaseOrders";
-            this.dgvPurchaseOrders.ReadOnly = true;
-            this.dgvPurchaseOrders.RowHeadersWidth = 82;
-            this.dgvPurchaseOrders.RowTemplate.Height = 33;
-            this.dgvPurchaseOrders.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvPurchaseOrders.Size = new System.Drawing.Size(684, 302);
-            this.dgvPurchaseOrders.TabIndex = 23;
+            this.btnViewPurchaseReturnDetails.Location = new System.Drawing.Point(393, 393);
+            this.btnViewPurchaseReturnDetails.Margin = new System.Windows.Forms.Padding(2);
+            this.btnViewPurchaseReturnDetails.Name = "btnViewPurchaseReturnDetails";
+            this.btnViewPurchaseReturnDetails.Size = new System.Drawing.Size(150, 32);
+            this.btnViewPurchaseReturnDetails.TabIndex = 34;
+            this.btnViewPurchaseReturnDetails.Text = "View Order Details";
+            this.btnViewPurchaseReturnDetails.UseVisualStyleBackColor = true;
+            this.btnViewPurchaseReturnDetails.Click += new System.EventHandler(this.btnViewPurchaseReturnDetails_Click);
             // 
-            // txtSearchPO
+            // btnSalesReturnDetails
             // 
-            this.txtSearchPO.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.125F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSearchPO.Location = new System.Drawing.Point(17, 38);
-            this.txtSearchPO.Margin = new System.Windows.Forms.Padding(2);
-            this.txtSearchPO.Name = "txtSearchPO";
-            this.txtSearchPO.Size = new System.Drawing.Size(288, 23);
-            this.txtSearchPO.TabIndex = 24;
-            this.txtSearchPO.TextChanged += new System.EventHandler(this.txtSearchPO_TextChanged);
-            // 
-            // btnSearchPO
-            // 
-            this.btnSearchPO.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSearchPO.Location = new System.Drawing.Point(312, 38);
-            this.btnSearchPO.Margin = new System.Windows.Forms.Padding(2);
-            this.btnSearchPO.Name = "btnSearchPO";
-            this.btnSearchPO.Size = new System.Drawing.Size(96, 20);
-            this.btnSearchPO.TabIndex = 25;
-            this.btnSearchPO.Text = "Search";
-            this.btnSearchPO.UseVisualStyleBackColor = true;
-            this.btnSearchPO.Click += new System.EventHandler(this.btnSearchPO_Click);
-            // 
-            // btnPurchaseOrder
-            // 
-            this.btnPurchaseOrder.Location = new System.Drawing.Point(17, 387);
-            this.btnPurchaseOrder.Margin = new System.Windows.Forms.Padding(2);
-            this.btnPurchaseOrder.Name = "btnPurchaseOrder";
-            this.btnPurchaseOrder.Size = new System.Drawing.Size(150, 32);
-            this.btnPurchaseOrder.TabIndex = 26;
-            this.btnPurchaseOrder.Text = "Add Purchase Order";
-            this.btnPurchaseOrder.UseVisualStyleBackColor = true;
-            this.btnPurchaseOrder.Click += new System.EventHandler(this.addPurchaseOrderBtn_Click);
-            // 
-            // btnEditPurchaseOrder
-            // 
-            this.btnEditPurchaseOrder.Location = new System.Drawing.Point(186, 387);
-            this.btnEditPurchaseOrder.Margin = new System.Windows.Forms.Padding(2);
-            this.btnEditPurchaseOrder.Name = "btnEditPurchaseOrder";
-            this.btnEditPurchaseOrder.Size = new System.Drawing.Size(150, 32);
-            this.btnEditPurchaseOrder.TabIndex = 27;
-            this.btnEditPurchaseOrder.Text = "Edit Purchase Order";
-            this.btnEditPurchaseOrder.UseVisualStyleBackColor = true;
-            this.btnEditPurchaseOrder.Click += new System.EventHandler(this.editPurchaseOrderBtn_Click);
-            // 
-            // btnDeletePurchaseOrder
-            // 
-            this.btnDeletePurchaseOrder.Location = new System.Drawing.Point(356, 387);
-            this.btnDeletePurchaseOrder.Margin = new System.Windows.Forms.Padding(2);
-            this.btnDeletePurchaseOrder.Name = "btnDeletePurchaseOrder";
-            this.btnDeletePurchaseOrder.Size = new System.Drawing.Size(163, 32);
-            this.btnDeletePurchaseOrder.TabIndex = 28;
-            this.btnDeletePurchaseOrder.Text = "Delete Purchase Order";
-            this.btnDeletePurchaseOrder.UseVisualStyleBackColor = true;
-            this.btnDeletePurchaseOrder.Click += new System.EventHandler(this.btnDeletePurchaseOrder_Click);
-            // 
-            // btnSetStatusPO
-            // 
-            this.btnSetStatusPO.Location = new System.Drawing.Point(538, 387);
-            this.btnSetStatusPO.Margin = new System.Windows.Forms.Padding(2);
-            this.btnSetStatusPO.Name = "btnSetStatusPO";
-            this.btnSetStatusPO.Size = new System.Drawing.Size(163, 32);
-            this.btnSetStatusPO.TabIndex = 30;
-            this.btnSetStatusPO.Text = "Set Status";
-            this.btnSetStatusPO.UseVisualStyleBackColor = true;
-            this.btnSetStatusPO.Click += new System.EventHandler(this.btnSetStatusPO_Click);
-            // 
-            // purchaseOrdersTab
-            // 
-            this.purchaseOrdersTab.Controls.Add(this.cmbSetStatusPO);
-            this.purchaseOrdersTab.Controls.Add(this.btnSetStatusPO);
-            this.purchaseOrdersTab.Controls.Add(this.cmbFilterPO);
-            this.purchaseOrdersTab.Controls.Add(this.btnDeletePurchaseOrder);
-            this.purchaseOrdersTab.Controls.Add(this.btnEditPurchaseOrder);
-            this.purchaseOrdersTab.Controls.Add(this.btnPurchaseOrder);
-            this.purchaseOrdersTab.Controls.Add(this.btnSearchPO);
-            this.purchaseOrdersTab.Controls.Add(this.txtSearchPO);
-            this.purchaseOrdersTab.Controls.Add(this.dgvPurchaseOrders);
-            this.purchaseOrdersTab.Location = new System.Drawing.Point(4, 25);
-            this.purchaseOrdersTab.Margin = new System.Windows.Forms.Padding(2);
-            this.purchaseOrdersTab.Name = "purchaseOrdersTab";
-            this.purchaseOrdersTab.Padding = new System.Windows.Forms.Padding(2);
-            this.purchaseOrdersTab.Size = new System.Drawing.Size(722, 470);
-            this.purchaseOrdersTab.TabIndex = 3;
-            this.purchaseOrdersTab.Text = "Purchase Orders";
-            this.purchaseOrdersTab.UseVisualStyleBackColor = true;
-            // 
-            // cmbFilterPO
-            // 
-            this.cmbFilterPO.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cmbFilterPO.FormattingEnabled = true;
-            this.cmbFilterPO.Location = new System.Drawing.Point(607, 41);
-            this.cmbFilterPO.Margin = new System.Windows.Forms.Padding(2);
-            this.cmbFilterPO.Name = "cmbFilterPO";
-            this.cmbFilterPO.Size = new System.Drawing.Size(96, 21);
-            this.cmbFilterPO.TabIndex = 29;
-            this.cmbFilterPO.Text = "Filter";
-            this.cmbFilterPO.SelectedIndexChanged += new System.EventHandler(this.cmbFilterPO_SelectedIndexChanged);
-            // 
-            // cmbSetStatusPO
-            // 
-            this.cmbSetStatusPO.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.875F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cmbSetStatusPO.FormattingEnabled = true;
-            this.cmbSetStatusPO.Location = new System.Drawing.Point(496, 41);
-            this.cmbSetStatusPO.Margin = new System.Windows.Forms.Padding(2);
-            this.cmbSetStatusPO.Name = "cmbSetStatusPO";
-            this.cmbSetStatusPO.Size = new System.Drawing.Size(96, 21);
-            this.cmbSetStatusPO.TabIndex = 31;
-            this.cmbSetStatusPO.Text = "Status";
-            // 
-            // cmbSetStatusSO
-            // 
-            this.cmbSetStatusSO.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.875F);
-            this.cmbSetStatusSO.FormattingEnabled = true;
-            this.cmbSetStatusSO.Location = new System.Drawing.Point(455, 39);
-            this.cmbSetStatusSO.Margin = new System.Windows.Forms.Padding(2);
-            this.cmbSetStatusSO.Name = "cmbSetStatusSO";
-            this.cmbSetStatusSO.Size = new System.Drawing.Size(122, 25);
-            this.cmbSetStatusSO.TabIndex = 30;
-            this.cmbSetStatusSO.Text = "Status";
-            // 
-            // btnSetStatusSO
-            // 
-            this.btnSetStatusSO.Location = new System.Drawing.Point(538, 400);
-            this.btnSetStatusSO.Margin = new System.Windows.Forms.Padding(2);
-            this.btnSetStatusSO.Name = "btnSetStatusSO";
-            this.btnSetStatusSO.Size = new System.Drawing.Size(144, 32);
-            this.btnSetStatusSO.TabIndex = 31;
-            this.btnSetStatusSO.Text = "Set Status";
-            this.btnSetStatusSO.UseVisualStyleBackColor = true;
-            this.btnSetStatusSO.Click += new System.EventHandler(this.btnSetStatusSO_Click);
+            this.btnSalesReturnDetails.Location = new System.Drawing.Point(401, 393);
+            this.btnSalesReturnDetails.Margin = new System.Windows.Forms.Padding(2);
+            this.btnSalesReturnDetails.Name = "btnSalesReturnDetails";
+            this.btnSalesReturnDetails.Size = new System.Drawing.Size(150, 32);
+            this.btnSalesReturnDetails.TabIndex = 41;
+            this.btnSalesReturnDetails.Text = "View Order Details";
+            this.btnSalesReturnDetails.UseVisualStyleBackColor = true;
+            this.btnSalesReturnDetails.Click += new System.EventHandler(this.btnSalesReturnDetails_Click);
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(774, 558);
+            this.ClientSize = new System.Drawing.Size(776, 558);
             this.Controls.Add(this.tabControl1);
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "Form1";
@@ -1087,6 +1191,9 @@
             this.clientsTab.ResumeLayout(false);
             this.clientsTab.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvClients)).EndInit();
+            this.purchaseOrdersTab.ResumeLayout(false);
+            this.purchaseOrdersTab.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPurchaseOrders)).EndInit();
             this.salesOrdersTab.ResumeLayout(false);
             this.salesOrdersTab.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvOrders)).EndInit();
@@ -1102,9 +1209,8 @@
             this.usersTab.ResumeLayout(false);
             this.usersTab.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUsers)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvPurchaseOrders)).EndInit();
-            this.purchaseOrdersTab.ResumeLayout(false);
-            this.purchaseOrdersTab.PerformLayout();
+            this.tabAuditLog.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAuditLog)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -1189,5 +1295,13 @@
         private System.Windows.Forms.DataGridView dgvPurchaseOrders;
         private System.Windows.Forms.Button btnSetStatusSO;
         private System.Windows.Forms.ComboBox cmbSetStatusSO;
+        private System.Windows.Forms.Button btnAdjustStock;
+        private System.Windows.Forms.TabPage tabAuditLog;
+        private System.Windows.Forms.Button btnRefreshAudit;
+        private System.Windows.Forms.DataGridView dgvAuditLog;
+        private System.Windows.Forms.Button btnViewPODetails;
+        private System.Windows.Forms.Button btnShowOrderDetails;
+        private System.Windows.Forms.Button btnViewPurchaseReturnDetails;
+        private System.Windows.Forms.Button btnSalesReturnDetails;
     }
 }
